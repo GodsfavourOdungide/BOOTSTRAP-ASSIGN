@@ -1,0 +1,639 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Edugrade | University of Excellence</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    
+    <!-- Font Awesome 6 (updated to working version) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* ========== RESET & GLOBAL ========== */
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            overflow-x: hidden;
+            width: 100%;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+        
+        /* ========== TOP NAVBAR (DARK) ========== */
+        .top-navbar {
+            background-color: #0a0a2a;
+            padding: 8px 0;
+        }
+        
+        .brand-college {
+            font-size: 0.9rem;
+            font-weight: 700;
+            background-color: #3a6ea5;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            color: white;
+        }
+        
+        .founded-text {
+            font-size: 0.7rem;
+            color: #ccc;
+            margin-left: 15px;
+            letter-spacing: 0.3px;
+        }
+        
+        .btn-outline-custom {
+            background-color: #10103a;
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            font-size: 0.75rem;
+            border-radius: 30px;
+            margin-left: 6px;
+            transition: 0.2s;
+        }
+        
+        .btn-outline-custom:hover {
+            background-color: #2c2c6e;
+        }
+        
+        /* ========== MAIN NAVBAR (BLUE) ========== */
+        .main-navbar {
+            background-color: #03035c;
+            padding: 12px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .edu-logo {
+            color: white;
+            font-weight: 800;
+            font-size: 1.6rem;
+            line-height: 1.2;
+        }
+        
+        .learn-tag {
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            color: #e0e0ff;
+        }
+        
+        .nav-link-custom {
+            color: white !important;
+            font-weight: 600;
+            padding: 8px 12px !important;
+            transition: 0.2s;
+        }
+        
+        .nav-link-custom small {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: #cfcfff;
+        }
+        
+        .nav-link-custom:hover {
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 8px;
+        }
+        
+        .search-icon {
+            background-color: #01013a;
+            border-radius: 50%;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            margin-left: 20px;
+            cursor: pointer;
+        }
+        
+        /* ========== HERO SECTION (ANIMATED BG) ========== */
+        .hero-section {
+            height: 70vh;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-size: cover;
+            background-position: center 30%;
+            background-repeat: no-repeat;
+            animation: fadeSlideshow 18s infinite ease-in-out;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            padding: 0 20px;
+            max-width: 800px;
+        }
+        
+        .hero-sub {
+            font-size: 1.3rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            text-shadow: 2px 2px 12px rgba(0,0,0,0.4);
+        }
+        
+        .btn-red {
+            background-color: #e63946;
+            border: none;
+            color: white;
+            padding: 10px 32px;
+            font-weight: 600;
+            border-radius: 40px;
+            margin-top: 20px;
+            transition: 0.2s;
+        }
+        
+        .btn-red:hover {
+            background-color: #b91c2c;
+            transform: scale(1.02);
+        }
+        
+        /* keyframes background slideshow */
+        @keyframes fadeSlideshow {
+            0% { background-image: url('https://picsum.photos/id/20/1600/900'); }
+            25% { background-image: url('https://picsum.photos/id/26/1600/900'); }
+            50% { background-image: url('https://picsum.photos/id/28/1600/900'); }
+            75% { background-image: url('https://picsum.photos/id/42/1600/900'); }
+            100% { background-image: url('https://picsum.photos/id/104/1600/900'); }
+        }
+        
+        /* Fallback solid color if images not loading */
+        @supports not (animation-name: fadeSlideshow) {
+            .hero-section {
+                background-image: url('https://picsum.photos/id/20/1600/900');
+            }
+        }
+        
+        /* ========== ABOUT SECTION (TWO COLUMNS) ========== */
+        .about-section {
+            padding: 60px 20px 40px;
+            background-color: #ffffff;
+        }
+        
+        .about-left {
+            padding-right: 30px;
+        }
+        
+        .university-badge {
+            color: #e63946;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            border-left: 3px solid #e63946;
+            padding-left: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .welcome-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        
+        .about-text {
+            color: #4a5568;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        .btn-outline-dark-custom {
+            background: transparent;
+            border: 1.5px solid #1e1e2f;
+            padding: 10px 28px;
+            font-weight: 600;
+            transition: 0.2s;
+            border-radius: 30px;
+        }
+        
+        .btn-outline-dark-custom:hover {
+            background-color: #1e1e2f;
+            color: white;
+        }
+        
+        /* right side cards grid */
+        .feature-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: space-between;
+        }
+        
+        .feature-card {
+            flex: 1 1 180px;
+            min-width: 160px;
+            transition: 0.2s;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #03035c;
+        }
+        
+        .feature-card p {
+            color: #5a5a72;
+            font-size: 0.9rem;
+        }
+        
+        /* ========== STATS SECTION (3rd container) ========== */
+        .stats-section {
+            background-color: #f4f4fc;
+            padding: 0;
+            margin: 40px 0 0;
+        }
+        
+        .stats-row {
+            background-color: #f4f4fc;
+            width: 100%;
+            padding: 40px 20px;
+        }
+        
+        .stat-card-bg {
+            background: white;
+            border-radius: 24px;
+            padding: 20px 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+            transition: all 0.2s;
+            height: 100%;
+            text-align: center;
+        }
+        
+        .student-life-card {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            border-radius: 24px;
+            padding: 20px;
+            height: 100%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            background-size: cover;
+            background-position: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .student-life-card p {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 0;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #03035c;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #4a5568;
+            font-weight: 500;
+        }
+        
+        .stat-icon {
+            font-size: 2.4rem;
+            color: #e63946;
+            margin-bottom: 12px;
+        }
+        
+        /* ========== DEPARTMENTS SECTION (gradient) ========== */
+        .departments-section {
+            background: linear-gradient(135deg, #6a4e9b, #1f2a6b);
+            padding: 60px 20px 70px;
+            margin-top: 20px;
+        }
+        
+        .section-title-light {
+            color: white;
+            font-weight: 800;
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            border-left: 5px solid #ffb347;
+            padding-left: 20px;
+        }
+        
+        .dept-card {
+            background-color: rgba(255,255,255,0.12);
+            backdrop-filter: blur(2px);
+            border-radius: 28px;
+            padding: 30px 15px;
+            text-align: center;
+            transition: all 0.3s;
+            height: 100%;
+            min-height: 220px;
+        }
+        
+        .dept-card:hover {
+            background-color: rgba(255,255,255,0.22);
+            transform: translateY(-5px);
+        }
+        
+        .dept-icon {
+            font-size: 3.5rem;
+            color: #ffd966;
+            margin-bottom: 20px;
+        }
+        
+        .dept-card h4 {
+            color: white;
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-top: 10px;
+        }
+        
+        .dept-card p {
+            color: #f0f0ff;
+            font-size: 0.85rem;
+        }
+        
+        /* ========== RESPONSIVE FIXES ========== */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.4rem;
+            }
+            .about-left {
+                padding-right: 0;
+                margin-bottom: 40px;
+            }
+            .feature-grid {
+                gap: 20px;
+            }
+            .search-icon {
+                margin-left: 0;
+                margin-top: 12px;
+            }
+            .btn-outline-custom {
+                margin-top: 6px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            .hero-sub {
+                font-size: 1rem;
+            }
+            .stat-number {
+                font-size: 2rem;
+            }
+            .section-title-light {
+                font-size: 1.8rem;
+            }
+            .dept-card {
+                margin-bottom: 20px;
+            }
+            .stats-row .col {
+                margin-bottom: 20px;
+            }
+        }
+        
+        /* fix overflow images */
+        img, svg, .hero-section, .student-life-card {
+            max-width: 100%;
+            overflow: hidden;
+        }
+        
+        .student-life-card {
+            background-image: url('https://picsum.photos/id/155/400/300');
+            background-size: cover;
+            background-blend-mode: overlay;
+        }
+        
+        /* clean icons & alignment */
+        .fa-solid, .fa-regular, .fa-brands {
+            pointer-events: none;
+        }
+        
+        .navbar-toggler {
+            background-color: rgba(255,255,255,0.2);
+        }
+        
+        .navbar-toggler-icon {
+            filter: invert(1);
+        }
+        
+        .container-fluid-custom {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== TOP BAR (DARK) ========== -->
+<nav class="navbar navbar-expand-lg top-navbar">
+    <div class="container">
+        <div class="d-flex flex-wrap align-items-center w-100 justify-content-between">
+            <div class="d-flex align-items-center flex-wrap gap-2">
+                <span class="brand-college"><b>COLLEGE PRESS</b></span>
+                <span class="founded-text">Founded in 1982. Henick-Waft have a rich heritage and established reputation</span>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-2 mt-sm-0">
+                <button class="btn-outline-custom">Careers</button>
+                <button class="btn-outline-custom">Alumni</button>
+                <button class="btn-outline-custom">English</button>
+                <button class="btn-outline-custom">My Account</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ========== MAIN NAVIGATION (LOGO + LINKS) ========== -->
+<nav class="navbar navbar-expand-lg main-navbar">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <div class="edu-logo">EDUGRADE</div>
+            <div class="learn-tag">Learning Management</div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavScroll" aria-controls="mainNavScroll" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavScroll">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                <li class="nav-item">
+                    <a class="nav-link nav-link-custom" href="#"><b>Home</b> <small>College Page</small></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link nav-link-custom" href="#"><b>About Us</b> <small>Who We Are!</small></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link nav-link-custom" href="#"><b>Courses</b> <small>Courses Page</small></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link nav-link-custom" href="#"><b>Pages</b> <small>Research Pages</small></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link nav-link-custom" href="#"><b>Contact</b> <small>Phone Numbers</small></a>
+                </li>
+                <li class="nav-item">
+                    <div class="search-icon ms-2">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ========== HERO SECTION (ANIMATED BACKGROUND) ========== -->
+<section class="hero-section">
+    <div class="hero-content">
+        <p class="hero-sub">Now You Can Get</p>
+        <h1 class="hero-title">The Best Education For <br> Bright Future</h1>
+        <button class="btn-red"><b>More About →</b></button>
+    </div>
+</section>
+
+<!-- ========== ABOUT UNIVERSITY (TWO COLUMN LAYOUT) ========== -->
+<section class="about-section">
+    <div class="container">
+        <div class="row align-items-start g-5">
+            <div class="col-lg-6 about-left">
+                <div class="university-badge">ABOUT UNIVERSITY</div>
+                <h2 class="welcome-title">Welcome To Edugrade</h2>
+                <p class="about-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Qui velit, beatae autem corrupti rerum natus consequatur non reprehenderit illo sunt. Quasi beatae quidem dolore? Quia, assumenda velit. Vero, ratione expedita? Lorem, ipsum dolor sit amet consectetur adipisicing elit. Eum, tempora voluptate! Facere vitae voluptatum ducimus.</p>
+                <button class="btn-outline-dark-custom"><b>MORE ABOUT →</b></button>
+            </div>
+            <div class="col-lg-6">
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>Degree Program</h3>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Library</h3>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Scholars</h3>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Alumni Directory</h3>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== STATISTICS / ACHIEVEMENTS SECTION ========== -->
+<section class="stats-section">
+    <div class="container-fluid p-0">
+        <div class="row g-0 stats-row">
+            <div class="col-md-3 col-sm-6">
+                <div class="student-life-card">
+                    <p>Student Life <br> Unique University</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card-bg text-center">
+                    <div class="stat-icon"><i class="fas fa-award"></i></div>
+                    <div class="stat-number">90+</div>
+                    <div class="stat-label">National Award</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card-bg text-center">
+                    <div class="stat-icon"><i class="fas fa-chalkboard-user"></i></div>
+                    <div class="stat-number">48+</div>
+                    <div class="stat-label">Best Teacher</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="stat-card-bg text-center">
+                    <div class="stat-icon"><i class="fas fa-user-graduate"></i></div>
+                    <div class="stat-number">2078+</div>
+                    <div class="stat-label">Student Enrolled</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== DEPARTMENTS (GRADIENT SECTION) ========== -->
+<section class="departments-section">
+    <div class="container">
+        <h2 class="section-title-light">Edugrade Departments</h2>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="dept-card">
+                    <div class="dept-icon"><i class="fas fa-tv"></i></div>
+                    <h4>Graphic & Web Design</h4>
+                    <p>Creative digital design, UI/UX, branding & development</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="dept-card">
+                    <div class="dept-icon"><i class="fas fa-chart-line"></i></div>
+                    <h4>Business & Management</h4>
+                    <p>Leadership, marketing, finance & global strategy</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="dept-card">
+                    <div class="dept-icon"><i class="fas fa-code"></i></div>
+                    <h4>Programming Courses</h4>
+                    <p>Full-stack, Python, AI & data science bootcamps</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="dept-card">
+                    <div class="dept-icon"><i class="fas fa-language"></i></div>
+                    <h4>Foreign Languages</h4>
+                    <p>English, French, Spanish & cultural immersion</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous"></script>
+
+<!-- Additional small fix for fontawesome icon consistency -->
+<script>
+    // ensure any broken fa icons are not causing layout shift
+    document.querySelectorAll('.dept-icon i, .stat-icon i').forEach(icon => {
+        if(!icon.classList.contains('fa-fw')) icon.setAttribute('aria-hidden', 'true');
+    });
+</script>
+</body>
+</html>
